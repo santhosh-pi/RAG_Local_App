@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Offline RAG Chatbot</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    textarea { width: 100%; height: 80px; }
+    button { margin: 10px 0; padding: 10px; }
+    .chat-box { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <h2>🧠 Offline RAG Chatbot (Qwen1.5-0.5B)</h2>
+
+  <form id="uploadForm" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Upload File</button>
+  </form>
+
+  <select id="mode">
+    <option value="qa">Q&A Mode</option>
+    <option value="summary">Summarization Mode</option>
+  </select>
+
+  <div class="chat-box" id="chatBox"></div>
+
+  <textarea id="message" placeholder="Ask a question or paste text to summarize..."></textarea>
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    async function sendMessage() {
+      const message = document.getElementById("message").value;
+      const mode = document.getElementById("mode").value;
+
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, mode })
+      });
+
+      const data = await res.json();
+      const chatBox = document.getElementById("chatBox");
+      chatBox.innerHTML += `<b>You:</b> ${message}<br><b>AI:</b> ${data.response}<br><br>`;
+      document.getElementById("message").value = "";
+    }
+
+    document.getElementById("uploadForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const res = await fetch("/upload", { method: "POST", body: formData });
+      const data = await res.json();
+      alert(data.message);
+    };
+  </script>
+</body>
+</html>

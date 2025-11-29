@@ -1,0 +1,10 @@
+torch 
+transformers 
+langchain 
+langchain-core 
+langchain-community 
+faiss-cpu 
+flask 
+pypdf 
+pandas
+sentence-transformers

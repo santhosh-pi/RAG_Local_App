@@ -1,0 +1,6 @@
+    .venv/
+    env/
+    venv/
+myenv
+.ipynb_checkpoints
+**/*.ipynb_checkpoints/
